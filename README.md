@@ -50,5 +50,5 @@ Steps.
    - Notice that when you upload an image, a public id is also returned. 
 3. use the public id and try the get-image endpoint
    - you can use the secure_url and paste in any web browser url to see the image you have just uploaded. 
-
+4. use the public id to delete image in delete-image endpoint
 

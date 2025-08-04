@@ -1,7 +1,7 @@
 from fastapi import FastAPI, UploadFile, Form, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from cloudinary_signature import generate_signature, upload_image, get_image_info
+from cloudinary_signature import generate_signature, upload_image, get_image_info, delete_image
 
 app = FastAPI()
 
@@ -17,6 +17,9 @@ class SignatureRequest(BaseModel):
     folder: str = "uploads"
 
 class GetImageRequest(BaseModel):
+    public_id: str
+    
+class DeleteImageRequest(BaseModel):
     public_id: str
 
 @app.post("/cloudinary-signature")
@@ -39,3 +42,12 @@ async def get_image(data: GetImageRequest):
         return get_image_info(data.public_id)
     except Exception as e:
         raise HTTPException(status_code=404, detail="Image not found")
+
+
+@app.delete("/delete-image")
+async def delete_image_route(data: DeleteImageRequest):
+    try:
+        result = delete_image(data.public_id)
+        return result
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))

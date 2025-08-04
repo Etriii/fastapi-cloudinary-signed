@@ -43,3 +43,8 @@ def upload_image(file, folder="uploads"):
 
 def get_image_info(public_id):
     return cloudinary.api.resource(public_id)
+
+
+def delete_image(public_id: str):
+    result = cloudinary.uploader.destroy(public_id)
+    return result
